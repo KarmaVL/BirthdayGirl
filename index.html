@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little World 💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== BACKGROUND LAYERS ===== -->
+  <div class="sky"></div>
+  <div class="stars" id="stars"></div>
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <!-- ===== TOP BAR ===== -->
+  <header class="topbar">
+    <button class="pill-btn" id="playSongBtn">
+      <span class="icon">♪</span>
+      <span class="pill-text">
+        <strong>Play</strong>
+        <small id="songLabel">Our Song</small>
+      </span>
+    </button>
+
+    <div class="pill-btn birthday-pill">
+      <span class="icon">🎂</span>
+      <span class="pill-text">
+        <small>Caca's Birthday</small>
+        <strong>10 July</strong>
+      </span>
+    </div>
+  </header>
+
+  <audio id="bgAudio" loop preload="none">
+    <!-- Ganti src di bawah ini dengan file lagu kamu sendiri, taruh di folder assets/ -->
+    <source src="./assets/goeson.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ===== HERO SECTION ===== -->
+  <main class="scene">
+
+    <h1 class="title">
+      Our Little World <span class="heart-accent">♥</span>
+    </h1>
+    <!-- <p class="subtitle">Made with all my love for you ♡</p> -->
+
+    <div class="speech-bubble" id="speechBubble">
+      <p id="speechText">Hi sayang 💕<br>Mau lihat apa hari ini?</p>
+    </div>
+
+    <div class="character-wrap">
+      <img class="character" id="character" src="assets/character.png" alt="Karaktermu, tap untuk berinteraksi">
+      <div class="char-shadow"></div>
+    </div>
+
+    <div class="hint-bubble" id="hintBubble">
+      <p>Psst.. Tap me!</p>
+      <span class="hint-arrow">↷</span>
+    </div>
+
+    <button class="heart-fab" id="heartFab" aria-label="Buka menu">
+      <span>♥</span>
+    </button>
+
+    <!-- Radial bubble menu -->
+    <nav class="bubble-menu" id="bubbleMenu">
+      <button class="bubble" data-panel="memories" style="--i:0">
+        <span class="bubble-icon">📷</span>
+        <span class="bubble-label">Pic</span>
+      </button>
+      <button class="bubble" data-panel="letters" style="--i:1">
+        <span class="bubble-icon">💌</span>
+        <span class="bubble-label">Letter</span>
+      </button>
+      <button class="bubble" data-panel="letters2" style="--i:2">
+        <span class="bubble-icon">💖</span>
+        <span class="bubble-label">Letter 2</span>
+      </button>
+      <button class="bubble" data-panel="surprise" style="--i:3">
+        <span class="bubble-icon">🎁</span>
+        <span class="bubble-label">Surprise</span>
+      </button>
+    </nav>
+
+  </main>
+
+  <!-- <footer class="footer-note">
+    <p>♡ Semua dibuat khusus hanya untuk kamu ♡</p>
+  </footer> -->
+
+  <!-- ===== PANEL OVERLAY ===== -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- MEMORIES PANEL -->
+  <section class="panel" id="panel-memories" data-panel-name="memories">
+    <button class="panel-close" data-close>✕</button>
+    <h2><span class="panel-icon">📷</span> Gallery</h2>
+    <div class="gallery" id="gallery"><!-- filled by JS --></div>
+    <div class="gallery-dots" id="galleryDots"></div>
+    <p class="panel-caption">Kenangan kecil yang sangat berharga 💕</p>
+  </section>
+
+  <!-- LETTER 1 PANEL -->
+  <section class="panel" id="panel-letters" data-panel-name="letters">
+    <button class="panel-close" data-close>✕</button>
+    <h2><span class="panel-icon">💌</span> Letter</h2>
+    <div class="envelope" id="envelope">
+      <div class="envelope-flap"></div>
+      <div class="envelope-seal">♡</div>
+      <p class="envelope-hint">Tap amplop untuk membuka surat</p>
+    </div>
+    <div class="letter-paper" id="letterPaper">
+      <p id="letterGreeting">Dear Sayang,</p>
+      <p id="letterBody">
+        Terima kasih sudah menjadi bagian paling indah dalam hidupku.
+        Semoga kita selalu bersama dan bahagia selalu. I love you so much! ♡
+      </p>
+      <p class="letter-signoff" id="letterSignoff">— Dari aku, untukmu</p>
+    </div>
+  </section>
+
+  <!-- LETTER 2 PANEL -->
+  <section class="panel" id="panel-letters2" data-panel-name="letters2">
+    <button class="panel-close" data-close>✕</button>
+    <h2><span class="panel-icon">💖</span> Letter 2</h2>
+    <div class="envelope" id="envelope2">
+      <div class="envelope-flap"></div>
+      <div class="envelope-seal">♡</div>
+      <p class="envelope-hint">Tap amplop untuk membuka surat</p>
+    </div>
+    <div class="letter-paper" id="letterPaper2">
+      <p id="letterGreeting2">Happy Birthday, Caca!</p>
+      <p id="letterBody2">
+        Semoga di hari ulang tahunmu ini, semua harapan dan doamu dikabulkan.
+        Terima kasih sudah jadi orang yang selalu bikin hari-hariku lebih berwarna. Sehat terus, bahagia terus ya! ♡
+      </p>
+      <p class="letter-signoff" id="letterSignoff2">— Dari aku, untukmu</p>
+    </div>
+  </section>
+
+  <!-- SURPRISE PANEL -->
+  <section class="panel" id="panel-surprise" data-panel-name="surprise">
+    <button class="panel-close" data-close>✕</button>
+    <h2><span class="panel-icon">🎁</span> Surprise</h2>
+    <div class="gift-wrap" id="giftWrap">
+      <div class="gift-box">
+        <div class="gift-lid"></div>
+        <div class="gift-body"></div>
+        <div class="gift-ribbon-v"></div>
+        <div class="gift-ribbon-h"></div>
+        <div class="gift-bow"></div>
+      </div>
+    </div>
+    <p class="gift-caption" id="giftCaption">Sebuah kejutan kecil untuk orang paling spesial 🎁</p>
+    <button class="cta-btn" id="openGiftBtn">Open The Gift</button>
+    <div class="gift-photo-wrap" id="giftPhotoWrap" hidden>
+      <img class="gift-photo" id="giftPhoto" alt="">
+    </div>
+    <div class="gift-message" id="giftMessage" hidden>
+      <p>Ada satu hal lagi yang mau aku bilang…<br><strong>Aku sayang kamu, sekarang dan selamanya. ♡</strong></p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
